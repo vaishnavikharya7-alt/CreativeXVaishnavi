@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CreativeX Vaishnavi | Design • Create • Grow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+--black:#070707;--black2:#111111;--purple:#8B5CF6;--blue:#3B82F6;
+--gold:#D4AF37;--white:#FFFFFF;--glass:rgba(255,255,255,0.04);
+--glass-border:rgba(255,255,255,0.07);
+}
+html{scroll-behavior:smooth;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:var(--purple) var(--black)}
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:var(--black)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--purple),var(--blue));border-radius:10px}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--purple),var(--gold))}
+body{font-family:'Inter',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5,h6{font-family:'Space Grotesk',sans-serif}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+button{cursor:pointer;border:none;outline:none;font-family:inherit}
+
+/* ===== LOADER ===== */
+#loader{position:fixed;inset:0;z-index:10000;background:var(--black);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 1s ease,visibility 1s ease}
+#loader.hidden{opacity:0;visibility:hidden;pointer-events:none}
+#loaderCanvas{position:absolute;inset:0;z-index:0}
+.loader-orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.3;animation:orbFloat 4s ease-in-out infinite}
+.loader-orb-1{width:300px;height:300px;background:var(--purple);top:20%;left:10%}
+.loader-orb-2{width:250px;height:250px;background:var(--blue);bottom:20%;right:15%;animation-delay:1s}
+.loader-orb-3{width:200px;height:200px;background:var(--gold);top:50%;left:50%;transform:translate(-50%,-50%);animation-delay:2s}
+@keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1)}25%{transform:translate(20px,-30px) scale(1.1)}50%{transform:translate(-10px,20px) scale(.95)}75%{transform:translate(15px,10px) scale(1.05)}}
+.loader-content{position:relative;z-index:1;text-align:center}
+.loader-brand{font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,6vw,3.8rem);font-weight:700;background:linear-gradient(135deg,var(--purple),var(--blue),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;opacity:0;animation:loaderFadeIn .8s ease .2s forwards}
+.loader-lines{margin-top:2.5rem}
+.loader-line{font-size:clamp(.85rem,2.2vw,1.2rem);color:rgba(255,255,255,.6);opacity:0;transform:translateY(25px);font-weight:300;letter-spacing:.03em;line-height:2}
+.loader-line:nth-child(1){animation:loaderLineIn .6s ease .8s forwards}
+.loader-line:nth-child(2){animation:loaderLineIn .6s ease 1.4s forwards}
+.loader-line:nth-child(3){animation:loaderLineIn .6s ease 2s forwards}
+.loader-bar{width:180px;height:2px;background:rgba(255,255,255,.08);margin:2.5rem auto 0;border-radius:4px;overflow:hidden}
+.loader-bar-fill{width:0;height:100%;background:linear-gradient(90deg,var(--purple),var(--blue),var(--gold));border-radius:4px;animation:barFill 2.6s ease .5s forwards}
+@keyframes loaderFadeIn{to{opacity:1}}
+@keyframes loaderLineIn{to{opacity:1;transform:translateY(0)}}
+@keyframes barFill{to{width:100%}}
+
+/* ===== SCROLL PROGRESS ===== */
+#scrollProgress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--purple),var(--blue),var(--gold));z-index:9999;width:0;transition:width .05s linear}
+
+/* ===== MOUSE GLOW ===== */
+#mouseGlow{position:fixed;width:500px;height:500px;border-radius:50%;pointer-events:none;z-index:2;background:radial-gradient(circle,rgba(139,92,246,.07) 0%,transparent 70%);transform:translate(-50%,-50%);will-change:transform}
+
+/* ===== FILM GRAIN ===== */
+#filmGrain{position:fixed;inset:0;pointer-events:none;z-index:9997;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ===== NAVBAR ===== */
+#navbar{position:fixed;top:0;left:0;right:0;z-index:9000;padding:1rem 2rem;transition:all .4s cubic-bezier(.16,1,.3,1);background:transparent}
+#navbar.scrolled{background:rgba(7,7,7,.8);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border-bottom:1px solid var(--glass-border);padding:.65rem 2rem}
+.nav-inner{max-width:1400px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:'Space Grotesk',sans-serif;font-size:1.35rem;font-weight:700;background:linear-gradient(135deg,var(--purple),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;flex-shrink:0}
+.nav-links{display:flex;gap:1.5rem;align-items:center}
+.nav-links a{font-size:.78rem;font-weight:500;color:rgba(255,255,255,.5);transition:all .3s;letter-spacing:.015em;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--purple);border-radius:2px;transition:width .3s}
+.nav-links a:hover,.nav-links a.active{color:var(--white)}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-cta{padding:.5rem 1.2rem;background:linear-gradient(135deg,var(--purple),var(--blue));border-radius:8px;font-size:.78rem;font-weight:600;color:var(--white)!important;transition:all .3s;overflow:hidden}
+.nav-cta::after{display:none!important}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 8px 30px rgba(139,92,246,.35)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:9999;padding:6px}
+.hamburger span{width:22px;height:2px;background:var(--white);transition:all .3s;border-radius:2px}
+.hamburger.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+.mobile-menu{position:fixed;inset:0;background:rgba(7,7,7,.97);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);z-index:9998;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem;opacity:0;visibility:hidden;transition:all .4s}
+.mobile-menu.active{opacity:1;visibility:visible}
+.mobile-menu a{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;font-weight:600;color:rgba(255,255,255,.7);transition:color .3s}
+.mobile-menu a:hover{color:var(--gold)}
+
+/* ===== HERO ===== */
+#hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;filter:brightness(.25) saturate(.6);transform:scale(1.1);will-change:transform}
+.hero-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(7,7,7,.5) 0%,rgba(7,7,7,.2) 35%,rgba(7,7,7,.7) 75%,var(--black) 100%)}
+.hero-grid{position:absolute;inset:0;z-index:2;background-image:linear-gradient(rgba(139,92,246,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(139,92,246,.03) 1px,transparent 1px);background-size:70px 70px}
+.hero-aurora{position:absolute;inset:0;z-index:2;background:radial-gradient(ellipse 70% 50% at 25% 45%,rgba(139,92,246,.12),transparent),radial-gradient(ellipse 50% 40% at 75% 55%,rgba(59,130,246,.08),transparent),radial-gradient(ellipse 40% 30% at 50% 30%,rgba(212,175,55,.06),transparent);animation:auroraShift 10s ease-in-out infinite alternate;will-change:transform}
+@keyframes auroraShift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-20px,15px) scale(1.05)}100%{transform:translate(10px,-10px) scale(1.02)}}
+#heroCanvas{position:absolute;inset:0;z-index:3;pointer-events:none}
+.hero-float{position:absolute;z-index:4;pointer-events:none;opacity:0;transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.16,1,.3,1);transform:translateY(60px)}
+.hero-float.visible{opacity:1;transform:translateY(0)}
+.hero-float-1{top:12%;left:6%;width:200px;height:135px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.06);box-shadow:0 25px 60px rgba(0,0,0,.6);animation:float1 7s ease-in-out infinite}
+.hero-float-2{bottom:18%;right:6%;width:110px;height:195px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.06);box-shadow:0 25px 60px rgba(0,0,0,.6);animation:float2 8s ease-in-out infinite}
+.hero-float-3{top:25%;right:12%;width:80px;height:80px;border-radius:50%;overflow:hidden;border:1px solid rgba(212,175,55,.15);box-shadow:0 15px 40px rgba(0,0,0,.5);animation:float3 6s ease-in-out infinite}
+.hero-float img{width:100%;height:100%;object-fit:cover;filter:brightness(.65) saturate(.8)}
+@keyframes float1{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-25px) rotate(1deg)}}
+@keyframes float2{0%,100%{transform:translateY(0) rotate(2deg)}50%{transform:translateY(-18px) rotate(-1.5deg)}}
+@keyframes float3{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-12px) scale(1.05)}}
+.hero-content{position:relative;z-index:5;text-align:center;max-width:1000px;padding:2rem}
+.hero-tag{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem 1.2rem;border:1px solid rgba(139,92,246,.25);border-radius:50px;font-size:.75rem;color:var(--purple);background:rgba(139,92,246,.04);margin-bottom:1.8rem;opacity:0;transform:translateY(30px);animation:heroIn .8s ease 3.4s forwards}
+.hero-tag span{width:6px;height:6px;border-radius:50%;background:var(--purple);animation:pulse 2s infinite}
+.hero-title{font-size:clamp(2rem,5.5vw,4.2rem);font-weight:700;line-height:1.06;letter-spacing:-.035em;margin-bottom:1.2rem;opacity:0;transform:translateY(30px);animation:heroIn .8s ease 3.6s forwards}
+.hero-title .gradient{background:linear-gradient(135deg,var(--purple),var(--blue),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{font-size:clamp(.85rem,1.8vw,1.1rem);color:rgba(255,255,255,.5);max-width:620px;margin:0 auto 1.5rem;line-height:1.7;opacity:0;transform:translateY(30px);animation:heroIn .8s ease 3.8s forwards}
+.hero-stats{display:flex;justify-content:center;gap:2.5rem;margin-bottom:2.5rem;opacity:0;transform:translateY(30px);animation:heroIn .8s ease 4s forwards}
+.hero-stat-num{font-family:'Space Grotesk',sans-serif;font-size:1.6rem;font-weight:700;background:linear-gradient(135deg,var(--purple),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-stat-label{font-size:.7rem;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.1em;margin-top:.15rem}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;opacity:0;transform:translateY(30px);animation:heroIn .8s ease 4.2s forwards}
+@keyframes heroIn{to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.scroll-indicator{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);z-index:6;display:flex;flex-direction:column;align-items:center;gap:.5rem;opacity:0;animation:heroIn .8s ease 4.5s forwards}
+.scroll-mouse{width:24px;height:38px;border:2px solid rgba(255,255,255,.2);border-radius:12px;position:relative}
+.scroll-mouse::after{content:'';position:absolute;top:6px;left:50%;transform:translateX(-50%);width:3px;height:8px;background:var(--purple);border-radius:3px;animation:scrollDot 2s ease-in-out infinite}
+@keyframes scrollDot{0%,100%{top:6px;opacity:1}50%{top:20px;opacity:.3}}
+.scroll-text{font-size:.65rem;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:.15em}
+.scroll-indicator.hidden{opacity:0!important;transition:opacity .5s}
+
+/* ===== BUTTONS ===== */
+.btn-primary{padding:.75rem 1.8rem;background:linear-gradient(135deg,var(--purple),var(--blue));color:var(--white);border-radius:10px;font-weight:600;font-size:.88rem;transition:all .35s cubic-bezier(.16,1,.3,1);overflow:hidden}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(139,92,246,.35)}
+.btn-secondary{padding:.75rem 1.8rem;background:transparent;border:1px solid rgba(255,255,255,.12);color:var(--white);border-radius:10px;font-weight:500;font-size:.88rem;transition:all .35s}
+.btn-secondary:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+.btn-gold{padding:.75rem 1.8rem;background:linear-gradient(135deg,var(--gold),#b8962e);color:var(--black);border-radius:10px;font-weight:700;font-size:.88rem;transition:all .35s}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(212,175,55,.3)}
+.btn-sm{padding:.5rem 1.1rem;font-size:.78rem;border-radius:8px}
+
+/* ===== SECTION COMMONS ===== */
+section{position:relative;overflow:hidden}
+.section-pad{padding:clamp(4rem,10vw,8rem) 2rem}
+.container{max-width:1400px;margin:0 auto}
+.section-label{display:inline-flex;align-items:center;gap:.5rem;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.15em;color:var(--purple);margin-bottom:1rem}
+.section-label::before{content:'';width:28px;height:2px;background:var(--purple);border-radius:2px}
+.section-title{font-size:clamp(1.8rem,4.5vw,3.2rem);font-weight:700;line-height:1.08;letter-spacing:-.025em;margin-bottom:1rem}
+.section-desc{font-size:1rem;color:rgba(255,255,255,.45);max-width:600px;line-height:1.7}
+
+/* ===== SCROLL ANIMATION CLASSES ===== */
+.scroll-fade-up{opacity:0;transform:translateY(60px);transition:all 1s cubic-bezier(.16,1,.3,1)}
+.scroll-fade-up.visible{opacity:1;transform:translateY(0)}
+.scroll-fade-down{opacity:0;transform:translateY(-60px);transition:all 1s cubic-bezier(.16,1,.3,1)}
+.scroll-fade-down.visible{opacity:1;transform:translateY(0)}
+.scroll-fade-left{opacity:0;transform:translateX(-80px);transition:all 1s cubic-bezier(.16,1,.3,1)}
+.scroll-fade-left.visible{opacity:1;transform:translateX(0)}
+.scroll-fade-right{opacity:0;transform:translateX(80px);transition:all 1s cubic-bezier(.16,1,.3,1)}
+.scroll-fade-right.visible{opacity:1;transform:translateX(0)}
+.scroll-zoom-in{opacity:0;transform:scale(.8);transition:all 1s cubic-bezier(.16,1,.3,1)}
+.scroll-zoom-in.visible{opacity:1;transform:scale(1)}
+.scroll-rotate-in{opacity:0;transform:rotate(-5deg) translateY(40px);transition:all 1s cubic-bezier(.16,1,.3,1)}
+.scroll-rotate-in.visible{opacity:1;transform:rotate(0) translateY(0)}
+.scroll-flip-up{opacity:0;transform:perspective(800px) rotateX(15deg) translateY(40px);transition:all 1s cubic-bezier(.16,1,.3,1)}
+.scroll-flip-up.visible{opacity:1;transform:perspective(800px) rotateX(0) translateY(0)}
+.scroll-blur-in{opacity:0;filter:blur(10px);transform:translateY(30px);transition:all 1s cubic-bezier(.16,1,.3,1)}
+.scroll-blur-in.visible{opacity:1;filter:blur(0);transform:translateY(0)}
+.img-reveal{position:relative;overflow:hidden}
+.img-reveal::after{content:'';position:absolute;inset:0;background:var(--purple);transform:scaleX(1);transform-origin:right;transition:transform 1s cubic-bezier(.77,0,.175,1);z-index:2}
+.img-reveal.visible::after{transform:scaleX(0)}
+.line-draw{height:2px;background:var(--purple);transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.16,1,.3,1);border-radius:2px}
+.line-draw.visible{transform:scaleX(1)}
+.line-draw-center{transform-origin:center}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}.d6{transition-delay:.6s}.d7{transition-delay:.7s}.d8{transition-delay:.8s}
+
+/* ===== SECTION BG ORBS ===== */
+.section-orbs{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.section-orbs .orb{position:absolute;border-radius:50%;filter:blur(100px);opacity:.1;transition:transform 1.5s cubic-bezier(.16,1,.3,1)}
+.section-orbs .orb.scroll-orb{transform:translate(0,60px) scale(.9)}
+.section-orbs .orb.visible{transform:translate(0,0) scale(1)}
+
+/* ===== ABOUT ===== */
+#about{background:var(--black2)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;position:relative;z-index:1}
+.about-img-wrap{position:relative}
+.about-img{border-radius:20px;overflow:hidden;position:relative}
+.about-img img{width:100%;height:480px;object-fit:cover;filter:brightness(.75) saturate(.85);transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.about-img:hover img{transform:scale(1.04)}
+.about-img::after{content:'';position:absolute;inset:0;border-radius:20px;border:1px solid rgba(139,92,246,.15);pointer-events:none}
+.about-badge{position:absolute;bottom:-18px;right:-18px;background:linear-gradient(135deg,var(--purple),var(--blue));padding:1.1rem 1.5rem;border-radius:16px;box-shadow:0 20px 50px rgba(139,92,246,.3)}
+.about-badge .num{font-family:'Space Grotesk',sans-serif;font-size:1.8rem;font-weight:700}
+.about-badge .txt{font-size:.7rem;opacity:.8}
+.about-text p{color:rgba(255,255,255,.55);line-height:1.8;margin-bottom:1.2rem;font-size:.92rem}
+.about-text .hl{color:var(--gold);font-weight:600}
+
+/* ===== TIMELINE — THE HERO MOMENT ===== */
+.timeline-section{margin-top:3rem;position:relative}
+.timeline-section-label{display:flex;align-items:center;gap:1rem;margin-bottom:2rem}
+.timeline-section-label span{font-size:.72rem;text-transform:uppercase;letter-spacing:.15em;color:var(--purple);font-weight:600;white-space:nowrap}
+.timeline-section-label .tl-line{flex:1;height:1px;background:linear-gradient(90deg,rgba(139,92,246,.3),transparent)}
+.timeline{position:relative;padding-left:3rem}
+/* The main vertical line */
+.timeline::before{content:'';position:absolute;left:11px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--purple),var(--blue),var(--gold),transparent);transform:scaleY(0);transform-origin:top;transition:transform 1.8s cubic-bezier(.16,1,.3,1);border-radius:2px}
+.timeline.line-visible::before{transform:scaleY(1)}
+/* Each timeline item */
+.timeline-item{position:relative;margin-bottom:2.2rem;padding-left:1.5rem}
+/* The dot/circle on the line */
+.timeline-dot{position:absolute;left:-3rem;top:4px;width:24px;height:24px;border-radius:50%;background:var(--black2);border:2.5px solid var(--purple);z-index:2;transition:all .6s cubic-bezier(.16,1,.3,1);display:flex;align-items:center;justify-content:center}
+.timeline-dot::after{content:'';width:8px;height:8px;border-radius:50%;background:var(--purple);opacity:0;transform:scale(0);transition:all .5s cubic-bezier(.34,1.56,.64,1) .2s}
+.timeline-item.visible .timeline-dot::after{opacity:1;transform:scale(1)}
+.timeline-item.visible .timeline-dot{box-shadow:0 0 20px rgba(139,92,246,.5),0 0 40px rgba(139,92,246,.2)}
+/* Year colors */
+.timeline-item:nth-child(2) .timeline-dot{border-color:var(--blue)}
+.timeline-item:nth-child(2) .timeline-dot::after{background:var(--blue)}
+.timeline-item:nth-child(2).visible .timeline-dot{box-shadow:0 0 20px rgba(59,130,246,.5),0 0 40px rgba(59,130,246,.2)}
+.timeline-item:nth-child(3) .timeline-dot{border-color:var(--gold)}
+.timeline-item:nth-child(3) .timeline-dot::after{background:var(--gold)}
+.timeline-item:nth-child(3).visible .timeline-dot{box-shadow:0 0 20px rgba(212,175,55,.5),0 0 40px rgba(212,175,55,.2)}
+.timeline-item:nth-child(4) .timeline-dot{border-color:var(--purple)}
+.timeline-item:nth-child(4) .timeline-dot::after{background:var(--purple)}
+.timeline-item:nth-child(4).visible .timeline-dot{box-shadow:0 0 20px rgba(139,92,246,.5),0 0 40px rgba(139,92,246,.2)}
+/* Content animation */
+.timeline-item .tl-year{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;margin-bottom:.3rem;opacity:0;transform:translateX(-20px);transition:all .7s cubic-bezier(.16,1,.3,1)}
+.timeline-item:nth-child(1) .tl-year{color:var(--purple)}
+.timeline-item:nth-child(2) .tl-year{color:var(--blue)}
+.timeline-item:nth-child(3) .tl-year{color:var(--gold)}
+.timeline-item:nth-child(4) .tl-year{color:var(--purple)}
+.timeline-item .tl-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.1rem;margin-bottom:.3rem;opacity:0;transform:translateX(-20px);transition:all .7s cubic-bezier(.16,1,.3,1) .1s}
+.timeline-item .tl-desc{font-size:.85rem;color:rgba(255,255,255,.5);line-height:1.7;opacity:0;transform:translateX(-20px);transition:all .7s cubic-bezier(.16,1,.3,1) .2s}
+.timeline-item .tl-badge{display:inline-block;padding:.15rem .6rem;border-radius:6px;font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-top:.5rem;opacity:0;transform:translateX(-20px);transition:all .7s cubic-bezier(.16,1,.3,1) .3s}
+.timeline-item:nth-child(1) .tl-badge{background:rgba(139,92,246,.1);color:var(--purple);border:1px solid rgba(139,92,246,.2)}
+.timeline-item:nth-child(2) .tl-badge{background:rgba(59,130,246,.1);color:var(--blue);border:1px solid rgba(59,130,246,.2)}
+.timeline-item:nth-child(3) .tl-badge{background:rgba(212,175,55,.1);color:var(--gold);border:1px solid rgba(212,175,55,.2)}
+.timeline-item:nth-child(4) .tl-badge{background:rgba(139,92,246,.1);color:var(--purple);border:1px solid rgba(139,92,246,.2)}
+/* Visible state for content */
+.timeline-item.visible .tl-year,
+.timeline-item.visible .tl-title,
+.timeline-item.visible .tl-desc,
+.timeline-item.visible .tl-badge{opacity:1;transform:translateX(0)}
+/* Horizontal connector line from dot to content */
+.timeline-connector{position:absolute;left:-0.9rem;top:14px;width:1rem;height:1px;background:rgba(255,255,255,.1);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.16,1,.3,1) .1s}
+.timeline-item.visible .timeline-connector{transform:scaleX(1)}
+
+/* ===== SERVICES ===== */
+#services{background:var(--black)}
+.services-filter{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2.5rem;justify-content:center}
+.filter-btn{padding:.45rem 1.1rem;background:var(--glass);border:1px solid var(--glass-border);border-radius:8px;font-size:.78rem;color:rgba(255,255,255,.55);transition:all .3s;font-weight:500}
+.filter-btn.active,.filter-btn:hover{background:rgba(139,92,246,.12);border-color:rgba(139,92,246,.35);color:var(--purple)}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.3rem}
+.service-card{position:relative;border-radius:18px;overflow:hidden;min-height:300px;cursor:pointer;transition:all .7s cubic-bezier(.16,1,.3,1);border:1px solid var(--glass-border);opacity:0;transform:translateY(50px) scale(.95)}
+.service-card.visible{opacity:1;transform:translateY(0) scale(1)}
+.service-card:hover{transform:translateY(-8px) scale(1.02);border-color:rgba(139,92,246,.25);box-shadow:0 25px 60px rgba(0,0,0,.5)}
+.service-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:all .6s;filter:brightness(.35) saturate(.6)}
+.service-card:hover img{transform:scale(1.08);filter:brightness(.3) saturate(.7)}
+.service-card-ov{position:absolute;inset:0;background:linear-gradient(180deg,transparent 25%,rgba(7,7,7,.95) 100%);z-index:1}
+.service-card-ct{position:absolute;bottom:0;left:0;right:0;padding:1.4rem;z-index:2}
+.service-card-icon{font-size:1.6rem;margin-bottom:.4rem;display:block}
+.service-card-title{font-family:'Space Grotesk',sans-serif;font-size:1.05rem;font-weight:600;margin-bottom:.25rem}
+.service-card-desc{font-size:.75rem;color:rgba(255,255,255,.45);line-height:1.5;margin-bottom:.8rem}
+.service-card-btn{display:inline-flex;align-items:center;gap:.4rem;padding:.4rem .9rem;background:linear-gradient(135deg,var(--purple),var(--blue));border-radius:7px;font-size:.72rem;font-weight:600;color:var(--white);transition:all .3s;opacity:0;transform:translateY(8px)}
+.service-card:hover .service-card-btn{opacity:1;transform:translateY(0)}
+
+/* ===== MODAL ===== */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:10001;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:all .4s;padding:2rem}
+.modal-overlay.active{opacity:1;visibility:visible}
+.modal{background:var(--black2);border:1px solid var(--glass-border);border-radius:22px;max-width:650px;width:100%;max-height:85vh;overflow-y:auto;transform:scale(.9) translateY(30px);transition:transform .5s cubic-bezier(.16,1,.3,1);scrollbar-width:thin;scrollbar-color:var(--purple) transparent}
+.modal-overlay.active .modal{transform:scale(1) translateY(0)}
+.modal-img{width:100%;height:250px;object-fit:cover;border-radius:22px 22px 0 0;filter:brightness(.7)}
+.modal-body{padding:2rem}
+.modal-icon{font-size:2.5rem;margin-bottom:.8rem;display:block}
+.modal-title{font-size:1.5rem;font-weight:700;margin-bottom:.5rem}
+.modal-desc{font-size:.9rem;color:rgba(255,255,255,.55);line-height:1.8;margin-bottom:1.5rem}
+.modal-features{list-style:none;margin-bottom:2rem}
+.modal-features li{padding:.4rem 0;font-size:.85rem;color:rgba(255,255,255,.6);display:flex;align-items:center;gap:.6rem}
+.modal-features li::before{content:'✦';color:var(--purple);font-size:.7rem}
+.modal-price{font-family:'Space Grotesk',sans-serif;font-size:1.3rem;font-weight:700;color:var(--gold);margin-bottom:1.2rem}
+.modal-close{position:absolute;top:1rem;right:1rem;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.6);backdrop-filter:blur(10px);color:var(--white);font-size:1.1rem;display:flex;align-items:center;justify-content:center;transition:all .3s;z-index:2}
+.modal-close:hover{background:rgba(139,92,246,.4);transform:rotate(90deg)}
+.modal-btns{display:flex;gap:.8rem;flex-wrap:wrap}
+.modal{position:relative}
+
+/* ===== PORTFOLIO ===== */
+#portfolio{background:var(--black2)}
+.portfolio-filter{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2.5rem;justify-content:center}
+.portfolio-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:1.3rem}
+.portfolio-card{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/3;cursor:pointer;transition:all .7s cubic-bezier(.16,1,.3,1);border:1px solid var(--glass-border);opacity:0;transform:translateY(50px) scale(.96)}
+.portfolio-card.visible{opacity:1;transform:translateY(0) scale(1)}
+.portfolio-card:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.portfolio-card img{width:100%;height:100%;object-fit:cover;transition:all .6s;filter:brightness(.55)}
+.portfolio-card:hover img{transform:scale(1.05);filter:brightness(.45)}
+.portfolio-card-ov{position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(7,7,7,.95) 100%);z-index:1;display:flex;flex-direction:column;justify-content:flex-end;padding:1.4rem;transition:all .3s}
+.portfolio-card:hover .portfolio-card-ov{background:linear-gradient(180deg,rgba(139,92,246,.08) 0%,rgba(7,7,7,.95) 100%)}
+.portfolio-tag{font-size:.65rem;text-transform:uppercase;letter-spacing:.1em;color:var(--purple);font-weight:600;margin-bottom:.25rem}
+.portfolio-name{font-family:'Space Grotesk',sans-serif;font-size:1.15rem;font-weight:600;margin-bottom:.25rem}
+.portfolio-desc{font-size:.75rem;color:rgba(255,255,255,.45);line-height:1.5}
+
+/* ===== PRICING ===== */
+#pricing{background:var(--black)}
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1.2rem}
+.price-card{padding:1.5rem;background:var(--glass);border:1px solid var(--glass-border);border-radius:16px;transition:all .7s cubic-bezier(.16,1,.3,1);display:flex;flex-direction:column;gap:.8rem;opacity:0;transform:translateY(40px)}
+.price-card.visible{opacity:1;transform:translateY(0)}
+.price-card:hover{border-color:rgba(139,92,246,.25);transform:translateY(-4px);background:rgba(139,92,246,.03)}
+.price-card-top{display:flex;align-items:center;gap:1rem}
+.price-icon{font-size:1.6rem;flex-shrink:0;width:46px;height:46px;display:flex;align-items:center;justify-content:center;background:rgba(139,92,246,.08);border-radius:12px}
+.price-info{flex:1}
+.price-name{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.92rem}
+.price-amount{font-size:.82rem;color:var(--gold);font-weight:600}
+.price-features{list-style:none;display:flex;flex-wrap:wrap;gap:.3rem .8rem}
+.price-features li{font-size:.7rem;color:rgba(255,255,255,.4);display:flex;align-items:center;gap:.3rem}
+.price-features li::before{content:'·';color:var(--purple);font-weight:700}
+.price-btn{padding:.45rem 1rem;background:linear-gradient(135deg,var(--purple),var(--blue));border-radius:8px;font-size:.75rem;font-weight:600;color:var(--white);transition:all .3s;align-self:flex-start}
+.price-btn:hover{box-shadow:0 6px 20px rgba(139,92,246,.3);transform:translateY(-1px)}
+
+/* ===== PACKAGES ===== */
+#packages{background:var(--black2)}
+.packages-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:2rem}
+.package-card{padding:2.5rem 2rem;background:var(--glass);border:1px solid var(--glass-border);border-radius:22px;transition:all .6s cubic-bezier(.16,1,.3,1);position:relative;overflow:hidden;opacity:0;transform:translateY(60px) scale(.95)}
+.package-card.visible{opacity:1;transform:translateY(0) scale(1)}
+.package-card:hover{transform:translateY(-6px) scale(1.01)}
+.package-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--purple),var(--blue));opacity:0;transition:opacity .3s}
+.package-card:hover::before{opacity:1}
+.package-card.featured{border-color:rgba(212,175,55,.25);background:rgba(212,175,55,.02)}
+.package-card.featured::before{background:linear-gradient(90deg,var(--gold),var(--purple));opacity:1}
+.package-badge{position:absolute;top:1.2rem;right:1.2rem;padding:.25rem .7rem;background:linear-gradient(135deg,var(--gold),#b8962e);color:var(--black);font-size:.65rem;font-weight:700;border-radius:6px;text-transform:uppercase;letter-spacing:.08em}
+.package-name{font-family:'Space Grotesk',sans-serif;font-size:1.35rem;font-weight:700;margin-bottom:.25rem}
+.package-desc{font-size:.8rem;color:rgba(255,255,255,.4);margin-bottom:1.3rem;line-height:1.5}
+.package-price{font-family:'Space Grotesk',sans-serif;font-size:2.5rem;font-weight:700;margin-bottom:.15rem}
+.package-price span{font-size:.9rem;font-weight:400;color:rgba(255,255,255,.35)}
+.package-note{font-size:.72rem;color:rgba(255,255,255,.3);margin-bottom:1.8rem}
+.package-features{list-style:none;display:flex;flex-direction:column;gap:.55rem;margin-bottom:.8rem}
+.package-features li{display:flex;align-items:center;gap:.5rem;font-size:.82rem;color:rgba(255,255,255,.6)}
+.package-features li::before{content:'✓';color:var(--purple);font-weight:700;font-size:.75rem}
+.package-card.featured .package-features li::before{color:var(--gold)}
+.package-bonus{margin-top:.5rem;padding-top:.8rem;border-top:1px solid var(--glass-border)}
+.package-bonus-label{font-size:.68rem;color:var(--gold);font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.4rem}
+.package-bonus-list{list-style:none}
+.package-bonus-list li{font-size:.78rem;color:rgba(255,255,255,.5);padding:.2rem 0;display:flex;align-items:center;gap:.4rem}
+.package-bonus-list li::before{content:'★';color:var(--gold);font-size:.6rem}
+.package-btn{width:100%;padding:.85rem;border-radius:12px;font-weight:600;font-size:.88rem;transition:all .3s;text-align:center;display:block;margin-top:1.5rem}
+.pkg-btn-purple{background:linear-gradient(135deg,var(--purple),var(--blue));color:var(--white)}
+.pkg-btn-purple:hover{box-shadow:0 12px 40px rgba(139,92,246,.3);transform:translateY(-2px)}
+.pkg-btn-gold{background:linear-gradient(135deg,var(--gold),#b8962e);color:var(--black);font-weight:700}
+.pkg-btn-gold:hover{box-shadow:0 12px 40px rgba(212,175,55,.3);transform:translateY(-2px)}
+
+/* ===== WHY US ===== */
+#whyus{background:var(--black)}
+.whyus-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.3rem;position:relative;z-index:1}
+.whyus-card{padding:2rem 1.5rem;background:var(--glass);border:1px solid var(--glass-border);border-radius:16px;text-align:center;transition:all .5s cubic-bezier(.16,1,.3,1);opacity:0;transform:translateY(40px) scale(.95)}
+.whyus-card.visible{opacity:1;transform:translateY(0) scale(1)}
+.whyus-card:hover{border-color:rgba(139,92,246,.25);transform:translateY(-5px) scale(1.03);background:rgba(139,92,246,.03)}
+.whyus-icon{font-size:2rem;margin-bottom:.8rem;display:block;transition:transform .4s}
+.whyus-card:hover .whyus-icon{transform:scale(1.2) rotate(5deg)}
+.whyus-title{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.95rem;margin-bottom:.4rem}
+.whyus-desc{font-size:.78rem;color:rgba(255,255,255,.4);line-height:1.6}
+
+/* ===== TESTIMONIALS ===== */
+#testimonials{background:var(--black2)}
+.testi-carousel{position:relative;max-width:900px;margin:0 auto;overflow:hidden;position:relative;z-index:1}
+.testi-track{display:flex;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.testi-slide{min-width:100%;padding:0 1rem}
+.testi-card{padding:2.5rem 2rem;background:var(--glass);border:1px solid var(--glass-border);border-radius:20px;position:relative;max-width:700px;margin:0 auto}
+.testi-quote{position:absolute;top:1.2rem;right:1.5rem;font-size:3.5rem;color:rgba(139,92,246,.08);font-family:Georgia,serif;line-height:1}
+.testi-stars{color:var(--gold);font-size:.85rem;margin-bottom:1.2rem;letter-spacing:2px}
+.testi-text{font-size:.95rem;color:rgba(255,255,255,.6);line-height:1.8;margin-bottom:1.8rem;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:1rem}
+.testi-avatar{width:48px;height:48px;border-radius:50%;overflow:hidden;border:2px solid rgba(139,92,246,.25);flex-shrink:0}
+.testi-avatar img{width:100%;height:100%;object-fit:cover}
+.testi-name{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.92rem}
+.testi-role{font-size:.72rem;color:rgba(255,255,255,.4)}
+.testi-controls{display:flex;justify-content:center;align-items:center;gap:1rem;margin-top:2rem}
+.testi-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.15);transition:all .3s;cursor:pointer}
+.testi-dot.active{background:var(--purple);width:24px;border-radius:4px}
+.testi-arrow{width:38px;height:38px;border-radius:10px;background:var(--glass);border:1px solid var(--glass-border);display:flex;align-items:center;justify-content:center;transition:all .3s;color:var(--white);font-size:.9rem}
+.testi-arrow:hover{border-color:rgba(139,92,246,.3);background:rgba(139,92,246,.1)}
+.trust-badges{display:flex;justify-content:center;gap:2.5rem;margin-top:3rem;flex-wrap:wrap;position:relative;z-index:1}
+.trust-badge{text-align:center;opacity:0;transform:translateY(30px);transition:all .7s cubic-bezier(.16,1,.3,1)}
+.trust-badge.visible{opacity:1;transform:translateY(0)}
+.trust-badge-num{font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:700;background:linear-gradient(135deg,var(--purple),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.trust-badge-label{font-size:.7rem;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.08em;margin-top:.15rem}
+
+/* ===== FAQ ===== */
+#faq{background:var(--black)}
+.faq-list{max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:.7rem;position:relative;z-index:1}
+.faq-item{background:var(--glass);border:1px solid var(--glass-border);border-radius:14px;overflow:hidden;transition:all .4s cubic-bezier(.16,1,.3,1);opacity:0;transform:translateX(-30px)}
+.faq-item.visible{opacity:1;transform:translateX(0)}
+.faq-item.active{border-color:rgba(139,92,246,.25);background:rgba(139,92,246,.03)}
+.faq-q{padding:1.2rem 1.4rem;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.92rem;transition:color .3s;gap:1rem}
+.faq-q:hover{color:var(--purple)}
+.faq-arrow{width:18px;height:18px;transition:transform .4s cubic-bezier(.16,1,.3,1);flex-shrink:0;color:rgba(255,255,255,.25);font-size:.7rem}
+.faq-item.active .faq-arrow{transform:rotate(180deg);color:var(--purple)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.16,1,.3,1)}
+.faq-a-inner{padding:0 1.4rem 1.2rem;font-size:.85rem;color:rgba(255,255,255,.5);line-height:1.8}
+
+/* ===== CONTACT ===== */
+#contact{background:var(--black2)}
+.contact-bg{position:absolute;inset:0;overflow:hidden}
+.contact-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.12) saturate(.2) blur(3px)}
+.contact-bg-ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,17,17,.92) 0%,rgba(17,17,17,.96) 100%)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;position:relative;z-index:1}
+.contact-info{display:flex;flex-direction:column;gap:1.5rem}
+.contact-item{display:flex;gap:1rem;align-items:flex-start;opacity:0;transform:translateX(-40px);transition:all .7s cubic-bezier(.16,1,.3,1)}
+.contact-item.visible{opacity:1;transform:translateX(0)}
+.contact-item-icon{width:46px;height:46px;border-radius:12px;background:rgba(139,92,246,.08);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;transition:all .3s}
+.contact-item:hover .contact-item-icon{background:rgba(139,92,246,.15);transform:scale(1.1)}
+.contact-item-label{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.35);margin-bottom:.15rem}
+.contact-item-value{font-size:.92rem;color:var(--white);font-weight:500}
+.contact-item-value a{transition:color .3s}
+.contact-item-value a:hover{color:var(--purple)}
+.contact-hours{padding:1rem 1.2rem;background:var(--glass);border:1px solid var(--glass-border);border-radius:12px;font-size:.82rem;color:rgba(255,255,255,.5);line-height:1.7;opacity:0;transform:translateY(20px);transition:all .7s cubic-bezier(.16,1,.3,1)}
+.contact-hours.visible{opacity:1;transform:translateY(0)}
+.contact-hours strong{color:var(--gold);font-weight:600}
+.contact-form{display:flex;flex-direction:column;gap:.8rem;opacity:0;transform:translateX(40px);transition:all .8s cubic-bezier(.16,1,.3,1)}
+.contact-form.visible{opacity:1;transform:translateX(0)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.form-group{opacity:0;transform:translateY(20px);transition:all .6s cubic-bezier(.16,1,.3,1)}
+.form-group.visible{opacity:1;transform:translateY(0)}
+.form-group input,.form-group textarea{width:100%;padding:.85rem 1.1rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:12px;color:var(--white);font-family:'Inter',sans-serif;font-size:.88rem;transition:all .3s;outline:none;resize:vertical}
+.form-group input:focus,.form-group textarea:focus{border-color:rgba(139,92,246,.45);background:rgba(139,92,246,.02);box-shadow:0 0 0 3px rgba(139,92,246,.08)}
+.form-group input::placeholder,.form-group textarea::placeholder{color:rgba(255,255,255,.2)}
+.form-submit{padding:.85rem 2rem;background:linear-gradient(135deg,var(--purple),var(--blue));color:var(--white);border-radius:12px;font-weight:600;font-size:.88rem;transition:all .3s;align-self:flex-start;opacity:0;transform:translateY(20px);transition:all .6s cubic-bezier(.16,1,.3,1)}
+.form-submit.visible{opacity:1;transform:translateY(0)}
+.form-submit:hover{box-shadow:0 12px 40px rgba(139,92,246,.3);transform:translateY(-2px)}
+
+/* ===== FOOTER ===== */
+footer{background:var(--black);border-top:1px solid var(--glass-border);padding:3rem 2rem}
+.footer-inner{max-width:1400px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.footer-logo{font-family:'Space Grotesk',sans-serif;font-size:1.15rem;font-weight:700;background:linear-gradient(135deg,var(--purple),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.footer-text{font-size:.78rem;color:rgba(255,255,255,.3)}
+.footer-socials{display:flex;gap:.7rem}
+.footer-socials a{width:36px;height:36px;border-radius:10px;background:var(--glass);border:1px solid var(--glass-border);display:flex;align-items:center;justify-content:center;transition:all .3s;font-size:.85rem}
+.footer-socials a:hover{border-color:rgba(139,92,246,.35);background:rgba(139,92,246,.08);transform:translateY(-2px)}
+
+/* ===== BACK TO TOP ===== */
+#backToTop{position:fixed;bottom:2rem;right:2rem;width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--purple),var(--blue));display:flex;align-items:center;justify-content:center;z-index:8000;opacity:0;visibility:hidden;transition:all .4s cubic-bezier(.16,1,.3,1);box-shadow:0 8px 30px rgba(139,92,246,.3);font-size:1.1rem;color:var(--white)}
+#backToTop.visible{opacity:1;visibility:visible}
+#backToTop:hover{transform:translateY(-3px) scale(1.05)}
+
+/* ===== TOAST ===== */
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(100px);padding:.75rem 1.4rem;background:rgba(139,92,246,.92);backdrop-filter:blur(10px);border-radius:12px;font-size:.82rem;font-weight:500;z-index:99999;transition:transform .4s cubic-bezier(.16,1,.3,1);white-space:nowrap;color:var(--white)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px){
+.about-grid,.contact-grid{grid-template-columns:1fr;gap:2.5rem}
+.hero-float-1,.hero-float-2,.hero-float-3{display:none}
+}
+@media(max-width:768px){
+.nav-links{display:none}
+.hamburger{display:flex}
+.services-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.portfolio-grid{grid-template-columns:1fr}
+.pricing-grid{grid-template-columns:1fr}
+.packages-grid{grid-template-columns:1fr}
+.whyus-grid{grid-template-columns:repeat(2,1fr)}
+.section-pad{padding:3rem 1.2rem}
+.about-img img{height:340px}
+.hero-btns{flex-direction:column;align-items:center}
+.form-row{grid-template-columns:1fr}
+.trust-badges{gap:1.5rem}
+.timeline{padding-left:2.5rem}
+.timeline-dot{left:-2.5rem;width:20px;height:20px}
+.timeline-connector{left:-.65rem}
+}
+@media(max-width:480px){
+.whyus-grid{grid-template-columns:1fr}
+.footer-inner{flex-direction:column;text-align:center}
+.hero-stats{gap:1.5rem;flex-wrap:wrap}
+.hero-stat-num{font-size:1.2rem}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+<canvas id="loaderCanvas"></canvas>
+<div class="loader-orb loader-orb-1"></div>
+<div class="loader-orb loader-orb-2"></div>
+<div class="loader-orb loader-orb-3"></div>
+<div class="loader-content">
+<div class="loader-brand">CreativeX Vaishnavi</div>
+<div class="loader-lines">
+<div class="loader-line">Every Brand Has A Story</div>
+<div class="loader-line">Every Idea Deserves Attention</div>
+<div class="loader-line">We Build Digital Experiences</div>
+</div>
+<div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+</div>
+
+<!-- SCROLL PROGRESS -->
+<div id="scrollProgress"></div>
+
+<!-- MOUSE GLOW -->
+<div id="mouseGlow"></div>
+
+<!-- FILM GRAIN -->
+<div id="filmGrain"></div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+<div class="nav-inner">
+<a href="#hero" class="nav-logo">CreativeX Vaishnavi</a>
+<div class="nav-links">
+<a href="#hero">Home</a>
+<a href="#about">About</a>
+<a href="#services">Services</a>
+<a href="#portfolio">Portfolio</a>
+<a href="#pricing">Pricing</a>
+<a href="#packages">Packages</a>
+<a href="#testimonials">Reviews</a>
+<a href="#faq">FAQ</a>
+<a href="#contact">Contact</a>
+<button class="nav-cta" onclick="orderService('General Inquiry')">Get Free Quote</button>
+</div>
+<div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+<a href="#hero" onclick="closeMobile()">Home</a>
+<a href="#about" onclick="closeMobile()">About</a>
+<a href="#services" onclick="closeMobile()">Services</a>
+<a href="#portfolio" onclick="closeMobile()">Portfolio</a>
+<a href="#pricing" onclick="closeMobile()">Pricing</a>
+<a href="#packages" onclick="closeMobile()">Packages</a>
+<a href="#testimonials" onclick="closeMobile()">Reviews</a>
+<a href="#faq" onclick="closeMobile()">FAQ</a>
+<a href="#contact" onclick="closeMobile()">Contact</a>
+<button class="btn-primary" style="margin-top:1rem" onclick="orderService('General Inquiry');closeMobile()">Get Free Quote</button>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+<div class="hero-bg"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1920&q=80&auto=format&fit=crop" alt="Futuristic AI workspace"></div>
+<div class="hero-overlay"></div>
+<div class="hero-grid"></div>
+<div class="hero-aurora"></div>
+<canvas id="heroCanvas"></canvas>
+<div class="hero-float hero-float-1"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&q=80&auto=format&fit=crop" alt="Laptop"></div>
+<div class="hero-float hero-float-2"><img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=300&q=80&auto=format&fit=crop" alt="Phone"></div>
+<div class="hero-float hero-float-3"><img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=200&q=80&auto=format&fit=crop" alt="AI"></div>
+<div class="hero-content">
+<div class="hero-tag"><span></span> AI Creative Studio & Digital Agency</div>
+<h1 class="hero-title">Grow Your Brand With <span class="gradient">CreativeX Vaishnavi</span></h1>
+<p class="hero-sub">Websites • AI Ads • Posters • Banners • Video Editing • Digital Experiences</p>
+<div class="hero-stats">
+<div><div class="hero-stat-num">150+</div><div class="hero-stat-label">Projects</div></div>
+<div><div class="hero-stat-num">80+</div><div class="hero-stat-label">Clients</div></div>
+<div><div class="hero-stat-num">500+</div><div class="hero-stat-label">Designs</div></div>
+<div><div class="hero-stat-num">100%</div><div class="hero-stat-label">Satisfaction</div></div>
+</div>
+<div class="hero-btns">
+<button class="btn-primary" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Explore Services</button>
+<button class="btn-gold" onclick="orderService('General Inquiry')">Get Free Quote</button>
+<button class="btn-secondary" onclick="orderService('New Order')">Order Now</button>
+</div>
+</div>
+<div class="scroll-indicator" id="scrollIndicator"><div class="scroll-mouse"></div><div class="scroll-text">Scroll</div></div>
+</section>
+
+<!-- ===== ABOUT WITH TIMELINE ===== -->
+<section id="about" class="section-pad">
+<div class="section-orbs">
+<div class="orb scroll-orb" style="width:500px;height:500px;background:var(--purple);top:-200px;right:-100px"></div>
+<div class="orb scroll-orb" style="width:400px;height:400px;background:var(--blue);bottom:-200px;left:-100px"></div>
+</div>
+<div class="container">
+<div class="about-grid">
+<div class="about-img-wrap scroll-fade-left">
+<div class="about-img img-reveal">
+<img src="vaishnavi.image.jpeg" alt="Vaishnavi - Founder of CreativeX Vaishnavi">
+</div>
+<div class="about-badge scroll-zoom-in d3"><div class="num">3+</div><div class="txt">Years of<br>Excellence</div></div>
+</div>
+<div class="about-text">
+<div class="section-label scroll-fade-right">About The Founder</div>
+<h2 class="section-title scroll-fade-right d1">Meet <span style="background:linear-gradient(135deg,var(--purple),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent">Vaishnavi</span></h2>
+<div class="line-draw scroll-fade-right d2" style="width:80px;margin-bottom:1.5rem"></div>
+<p class="scroll-fade-up d2">Hi, I'm Vaishnavi — the creative mind and founder behind <span class="hl">CreativeX Vaishnavi</span>. I started this studio with a simple belief: every business, no matter how small, deserves a powerful digital presence that truly reflects its vision.</p>
+<p class="scroll-fade-up d3">Based in Mauranipur, Jhansi, I've helped restaurants, salons, coaches, local shops, startups, and personal brands build stunning websites, eye-catching AI advertisements, social media creatives, and complete digital experiences that drive real growth.</p>
+
+<!-- ===== THE TIMELINE ===== -->
+<div class="timeline-section scroll-fade-up d4">
+<div class="timeline-section-label">
+<span>Our Journey</span>
+<div class="tl-line"></div>
+</div>
+<div class="timeline" id="timeline">
+
+<!-- 2022 -->
+<div class="timeline-item" data-delay="0">
+<div class="timeline-dot"></div>
+<div class="timeline-connector"></div>
+<div class="tl-year">2022</div>
+<div class="tl-title">The Beginning</div>
+<div class="tl-desc">Started as a freelance designer, creating posters and social media content for local businesses in Mauranipur.</div>
+<div class="tl-badge">Freelance Era</div>
+</div>
+
+<!-- 2023 -->
+<div class="timeline-item" data-delay="200">
+<div class="timeline-dot"></div>
+<div class="timeline-connector"></div>
+<div class="tl-year">2023</div>
+<div class="tl-title">Going Digital</div>
+<div class="tl-desc">Expanded into website development and AI-powered design tools. Delivered 50+ projects in the first year.</div>
+<div class="tl-badge">50+ Projects</div>
+</div>
+
+<!-- 2024 -->
+<div class="timeline-item" data-delay="400">
+<div class="timeline-dot"></div>
+<div class="timeline-connector"></div>
+<div class="tl-year">2024</div>
+<div class="tl-title">Studio Launch</div>
+<div class="tl-desc">Officially launched CreativeX Vaishnavi as a full-service AI Creative Studio and Digital Agency.</div>
+<div class="tl-badge">Studio Born</div>
+</div>
+
+<!-- 2025 -->
+<div class="timeline-item" data-delay="600">
+<div class="timeline-dot"></div>
+<div class="timeline-connector"></div>
+<div class="tl-year">2025</div>
+<div class="tl-title">Scaling Growth</div>
+<div class="tl-desc">Serving clients across India with 150+ projects completed, specializing in premium web experiences and AI advertisements.</div>
+<div class="tl-badge">Pan-India</div>
+</div>
+
+</div>
+</div>
+<!-- END TIMELINE -->
+
+</div>
+</div>
+</div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="section-pad">
+<div class="section-orbs"><div class="orb scroll-orb" style="width:600px;height:600px;background:var(--purple);top:10%;left:-200px"></div><div class="orb scroll-orb" style="width:500px;height:500px;background:var(--gold);bottom:10%;right:-150px"></div></div>
+<div class="container">
+<div style="text-align:center;margin-bottom:2.5rem">
+<div class="section-label scroll-fade-up" style="justify-content:center">Our Services</div>
+<h2 class="section-title scroll-blur-in d1">Everything Your Brand <span style="background:linear-gradient(135deg,var(--purple),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent">Needs To Grow</span></h2>
+<div class="line-draw line-draw-center scroll-fade-up d2" style="width:60px;margin:0 auto 1rem"></div>
+<p class="section-desc scroll-fade-up d2" style="margin:0 auto">From stunning websites to AI-powered advertisements — premium digital solutions tailored for your business.</p>
+</div>
+<div class="services-filter scroll-fade-up d3">
+<button class="filter-btn active" data-filter="all">All</button>
+<button class="filter-btn" data-filter="web">Websites</button>
+<button class="filter-btn" data-filter="ai">AI Solutions</button>
+<button class="filter-btn" data-filter="design">Design</button>
+<button class="filter-btn" data-filter="media">Video & Media</button>
+</div>
+<div class="services-grid" id="servicesGrid"></div>
+</div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" class="section-pad">
+<div class="section-orbs"><div class="orb scroll-orb" style="width:500px;height:500px;background:var(--blue);top:20%;left:-100px"></div><div class="orb scroll-orb" style="width:400px;height:400px;background:var(--purple);bottom:20%;right:-100px"></div></div>
+<div class="container">
+<div style="text-align:center;margin-bottom:2.5rem">
+<div class="section-label scroll-fade-down" style="justify-content:center">Portfolio</div>
+<h2 class="section-title scroll-flip-up d1">Projects That <span style="background:linear-gradient(135deg,var(--gold),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent">Speak Results</span></h2>
+<div class="line-draw line-draw-center scroll-fade-up d2" style="width:60px;margin:0 auto 1rem"></div>
+<p class="section-desc scroll-fade-up d2" style="margin:0 auto">Real projects. Real businesses. Real growth.</p>
+</div>
+<div class="portfolio-filter scroll-fade-up d3">
+<button class="filter-btn active" data-pfilter="all">All</button>
+<button class="filter-btn" data-pfilter="web">Websites</button>
+<button class="filter-btn" data-pfilter="design">Design</button>
+<button class="filter-btn" data-pfilter="ai">AI Ads</button>
+</div>
+<div class="portfolio-grid" id="portfolioGrid"></div>
+</div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="section-pad">
+<div class="section-orbs"><div class="orb scroll-orb" style="width:500px;height:500px;background:var(--gold);top:-100px;left:50%;transform:translateX(-50%);opacity:.06"></div></div>
+<div class="container">
+<div style="text-align:center;margin-bottom:2.5rem">
+<div class="section-label scroll-fade-up" style="justify-content:center">Pricing</div>
+<h2 class="section-title scroll-rotate-in d1">Transparent <span style="background:linear-gradient(135deg,var(--gold),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent">Pricing</span>, No Hidden Costs</h2>
+<div class="line-draw line-draw-center scroll-fade-up d2" style="width:60px;margin:0 auto 1rem"></div>
+<p class="section-desc scroll-fade-up d2" style="margin:0 auto">Premium quality at honest prices.</p>
+</div>
+<div class="pricing-grid" id="pricingGrid"></div>
+</div>
+</section>
+
+<!-- PACKAGES -->
+<section id="packages" class="section-pad">
+<div class="section-orbs"><div class="orb scroll-orb" style="width:500px;height:500px;background:var(--purple);top:-100px;left:10%"></div><div class="orb scroll-orb" style="width:400px;height:400px;background:var(--gold);bottom:-100px;right:10%"></div></div>
+<div class="container">
+<div style="text-align:center;margin-bottom:2.5rem">
+<div class="section-label scroll-fade-down" style="justify-content:center">Packages</div>
+<h2 class="section-title scroll-zoom-in d1">Complete Brand <span style="background:linear-gradient(135deg,var(--purple),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent">Growth Packages</span></h2>
+<div class="line-draw line-draw-center scroll-fade-up d2" style="width:60px;margin:0 auto 1rem"></div>
+</div>
+<div class="packages-grid" id="packagesGrid"></div>
+</div>
+</section>
+
+<!-- WHY US -->
+<section id="whyus" class="section-pad">
+<div class="section-orbs"><div class="orb scroll-orb" style="width:600px;height:600px;background:var(--purple);top:50%;left:50%;transform:translate(-50%,-50%);opacity:.05"></div></div>
+<div class="container">
+<div style="text-align:center;margin-bottom:2.5rem">
+<div class="section-label scroll-fade-up" style="justify-content:center">Why Us</div>
+<h2 class="section-title scroll-blur-in d1">Why Choose <span style="background:linear-gradient(135deg,var(--purple),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent">CreativeX Vaishnavi</span></h2>
+<div class="line-draw line-draw-center scroll-fade-up d2" style="width:60px;margin:0 auto"></div>
+</div>
+<div class="whyus-grid" id="whyusGrid"></div>
+</div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="section-pad">
+<div class="section-orbs"><div class="orb scroll-orb" style="width:500px;height:500px;background:var(--blue);top:20%;right:-100px"></div></div>
+<div class="container">
+<div style="text-align:center;margin-bottom:2.5rem">
+<div class="section-label scroll-fade-down" style="justify-content:center">Testimonials</div>
+<h2 class="section-title scroll-flip-up d1">What Our <span style="background:linear-gradient(135deg,var(--gold),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent">Clients Say</span></h2>
+<div class="line-draw line-draw-center scroll-fade-up d2" style="width:60px;margin:0 auto"></div>
+</div>
+<div class="testi-carousel scroll-zoom-in d2" id="testiCarousel"><div class="testi-track" id="testiTrack"></div></div>
+<div class="testi-controls scroll-fade-up d3" id="testiControls"></div>
+<div class="trust-badges" id="trustBadges">
+<div class="trust-badge" data-delay="0"><div class="trust-badge-num" data-count="150">0</div><div class="trust-badge-label">Projects Delivered</div></div>
+<div class="trust-badge" data-delay="100"><div class="trust-badge-num" data-count="80">0</div><div class="trust-badge-label">Happy Clients</div></div>
+<div class="trust-badge" data-delay="200"><div class="trust-badge-num">4.9/5</div><div class="trust-badge-label">Average Rating</div></div>
+<div class="trust-badge" data-delay="300"><div class="trust-badge-num" data-count="98">0</div><div class="trust-badge-label">Repeat Clients %</div></div>
+</div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="section-pad">
+<div class="section-orbs"><div class="orb scroll-orb" style="width:400px;height:400px;background:var(--gold);top:30%;right:-100px;opacity:.06"></div></div>
+<div class="container">
+<div style="text-align:center;margin-bottom:2.5rem">
+<div class="section-label scroll-fade-up" style="justify-content:center">FAQ</div>
+<h2 class="section-title scroll-rotate-in d1">Frequently Asked <span style="background:linear-gradient(135deg,var(--purple),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent">Questions</span></h2>
+<div class="line-draw line-draw-center scroll-fade-up d2" style="width:60px;margin:0 auto"></div>
+</div>
+<div class="faq-list" id="faqList"></div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section-pad">
+<div class="contact-bg"><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920&q=80&auto=format&fit=crop" alt="Digital world"><div class="contact-bg-ov"></div></div>
+<div class="container">
+<div style="text-align:center;margin-bottom:2.5rem;position:relative;z-index:1">
+<div class="section-label scroll-fade-down" style="justify-content:center">Contact</div>
+<h2 class="section-title scroll-zoom-in d1">Let's Build Something <span style="background:linear-gradient(135deg,var(--purple),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent">Amazing Together</span></h2>
+<div class="line-draw line-draw-center scroll-fade-up d2" style="width:60px;margin:0 auto"></div>
+</div>
+<div class="contact-grid">
+<div class="contact-info">
+<div class="contact-item" data-delay="0"><div class="contact-item-icon">📍</div><div><div class="contact-item-label">Location</div><div class="contact-item-value">Mauranipur, Jhansi, UP - 284204</div></div></div>
+<div class="contact-item" data-delay="100"><div class="contact-item-icon">📞</div><div><div class="contact-item-label">Phone</div><div class="contact-item-value"><a href="tel:+917380789092">+91 7380789092</a></div></div></div>
+<div class="contact-item" data-delay="200"><div class="contact-item-icon">📧</div><div><div class="contact-item-label">Email</div><div class="contact-item-value"><a href="mailto:hello.creativexvaishnavi@gmail.com">hello.creativexvaishnavi@gmail.com</a></div></div></div>
+<div class="contact-item" data-delay="300"><div class="contact-item-icon">📸</div><div><div class="contact-item-label">Instagram</div><div class="contact-item-value"><a href="https://instagram.com/creativexvaishnavi" target="_blank">@creativexvaishnavi</a></div></div></div>
+<div class="contact-hours" data-delay="400"><strong>Working Hours:</strong><br>Mon – Sat: 10:00 AM – 7:00 PM<br>Sunday: By Appointment Only</div>
+<div class="scroll-fade-up" data-delay="500" style="margin-top:.5rem"><button class="btn-gold" onclick="orderService('General Inquiry')">💬 Chat on WhatsApp Now</button></div>
+</div>
+<form class="contact-form" id="contactForm" onsubmit="handleFormSubmit(event)">
+<div class="form-row"><div class="form-group" data-delay="0"><input type="text" placeholder="Your Name" required></div><div class="form-group" data-delay="100"><input type="email" placeholder="Your Email" required></div></div>
+<div class="form-row"><div class="form-group" data-delay="200"><input type="tel" placeholder="Phone Number" required></div><div class="form-group" data-delay="300"><input type="text" placeholder="Service Needed" required></div></div>
+<div class="form-group" data-delay="400"><textarea rows="4" placeholder="Tell us about your project..." required></textarea></div>
+<button type="submit" class="form-submit" data-delay="500">Send Message →</button>
+</form>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="footer-inner">
+<div class="footer-logo">CreativeX Vaishnavi</div>
+<div class="footer-text">© 2025 CreativeX Vaishnavi. All rights reserved. Design • Create • Grow</div>
+<div class="footer-socials">
+<a href="https://instagram.com/creativexvaishnavi" target="_blank">📷</a>
+<a href="https://wa.me/917380789092" target="_blank">💬</a>
+<a href="mailto:hello.creativexvaishnavi@gmail.com">✉️</a>
+<a href="tel:+917380789092">📞</a>
+</div>
+</div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="serviceModal">
+<div class="modal">
+<button class="modal-close" onclick="closeModal()">✕</button>
+<img class="modal-img" id="modalImg" src="" alt="">
+<div class="modal-body">
+<span class="modal-icon" id="modalIcon"></span>
+<h3 class="modal-title" id="modalTitle"></h3>
+<p class="modal-desc" id="modalDesc"></p>
+<ul class="modal-features" id="modalFeatures"></ul>
+<div class="modal-price" id="modalPrice"></div>
+<div class="modal-btns">
+<button class="btn-gold btn-sm" id="modalOrderBtn">Order on WhatsApp</button>
+<button class="btn-secondary btn-sm" onclick="closeModal()">Close</button>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+// ===== DATA =====
+var servicesData=[
+{icon:'🌐',name:'Website Design & Development',cat:'web',img:'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80&auto=format&fit=crop',desc:'Custom, responsive websites built to impress and convert.',price:'₹5,000+',features:['Responsive design for all devices','Custom UI/UX tailored to your brand','SEO-friendly structure','Fast loading speed optimization','Contact forms & integrations','Social media integration','Google Analytics setup','1 revision round included']},
+{icon:'🛒',name:'E-commerce Website',cat:'web',img:'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&q=80&auto=format&fit=crop',desc:'Complete online store with product management, cart, payments, and tracking.',price:'₹20,000+',features:['Product catalog with categories','Shopping cart & wishlist','Secure payment integration','Order tracking system','Inventory management','Discount & coupon system','Customer accounts','Mobile-optimized checkout']},
+{icon:'💼',name:'Business Website',cat:'web',img:'https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80&auto=format&fit=crop',desc:'Professional websites that build trust and establish brand authority.',price:'₹8,000+',features:['5-10 page custom design','Service/product showcase','Team section','Client testimonials','Blog/news section','Contact forms','SEO optimization','2 revision rounds']},
+{icon:'🧑‍💻',name:'Portfolio Website',cat:'web',img:'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&q=80&auto=format&fit=crop',desc:'Showcase your work with a stunning portfolio that wins clients.',price:'₹5,000+',features:['Project gallery with filters','Case study pages','About me section','Contact form','Social links integration','Dark/light mode option','Animation & transitions','1 revision round']},
+{icon:'🚀',name:'Landing Page',cat:'web',img:'https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=600&q=80&auto=format&fit=crop',desc:'High-converting landing pages for campaigns and lead generation.',price:'₹6,000+',features:['Single-page focused design','Lead capture forms','A/B testing ready','Fast loading under 2s','Mobile-first approach','CTA optimization','Analytics integration','1 revision round']},
+{icon:'🏫',name:'Coaching Website',cat:'web',img:'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&q=80&auto=format&fit=crop',desc:'Complete platform for coaches, mentors, and educators.',price:'₹10,000+',features:['Course listing & details','Student enrollment system','Booking/scheduling system','Payment integration','Resource library','Student dashboard','Testimonials & reviews','2 revision rounds']},
+{icon:'🍽️',name:'Restaurant Website',cat:'web',img:'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&q=80&auto=format&fit=crop',desc:'Digital menus, reservations, and stunning food showcases.',price:'₹10,000+',features:['Digital menu with categories','Online reservation system','Food gallery with zoom','Location map integration','Special offers section','Customer reviews','WhatsApp ordering option','2 revision rounds']},
+{icon:'💄',name:'Salon Website',cat:'web',img:'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&q=80&auto=format&fit=crop',desc:'Elegant salon websites with booking systems and galleries.',price:'₹10,000+',features:['Service catalog with pricing','Online booking system','Before/after gallery','Team/stylist profiles','Membership plans section','Instagram feed integration','WhatsApp booking option','2 revision rounds']},
+{icon:'🏨',name:'Hotel Website',cat:'web',img:'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&q=80&auto=format&fit=crop',desc:'Luxury hotel websites with room showcases and online booking.',price:'₹15,000+',features:['Room types with gallery','Online booking engine','Amenities showcase','Photo & video gallery','Location & directions','Guest reviews section','Special packages display','3 revision rounds']},
+{icon:'🏠',name:'Real Estate Website',cat:'web',img:'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&q=80&auto=format&fit=crop',desc:'Property listing websites with search, filters, and inquiry forms.',price:'₹15,000+',features:['Property listings with details','Advanced search & filters','Image galleries per property','Inquiry form per listing','Agent contact system','Map integration','Virtual tour support','3 revision rounds']},
+{icon:'📅',name:'Booking Website',cat:'web',img:'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&q=80&auto=format&fit=crop',desc:'Appointment and reservation systems for service businesses.',price:'₹12,000+',features:['Calendar booking system','Service selection','Time slot management','Email/SMS notifications','Payment integration','Admin dashboard','Customer management','2 revision rounds']},
+{icon:'📰',name:'Blog Website',cat:'web',img:'https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=600&q=80&auto=format&fit=crop',desc:'Content-focused websites with SEO optimization.',price:'₹8,000+',features:['Clean reading experience','Category & tag system','SEO optimization','Social sharing buttons','Newsletter subscription','Author profiles','Search functionality','2 revision rounds']},
+{icon:'🏪',name:'Local Shop Website',cat:'web',img:'https://images.unsplash.com/photo-1604719312566-8912e9227c6a?w=600&q=80&auto=format&fit=crop',desc:'Take your local shop online and reach more customers.',price:'₹8,000+',features:['Product/service showcase','Location map integration','Google My Business sync','Click-to-call button','WhatsApp integration','Customer reviews section','Special offers display','1 revision round']},
+{icon:'🤖',name:'AI Tool Website',cat:'web',img:'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&q=80&auto=format&fit=crop',desc:'Modern SaaS-style websites for AI tools and tech products.',price:'₹25,000+',features:['SaaS-style landing page','Feature showcase with demos','Pricing tables','API documentation section','User testimonials','Integration guides','Lead capture system','3 revision rounds']},
+{icon:'🤖',name:'AI Advertisement Creation',cat:'ai',img:'https://images.unsplash.com/photo-1535223289827-42f1e9919769?w=600&q=80&auto=format&fit=crop',desc:'Next-gen AI-powered ad creatives that stop the scroll.',price:'₹6,000+',features:['AI-generated visual concepts','Multiple format outputs','Platform-optimized sizes','A/B test variations','Brand-consistent designs','Scroll-stopping visuals','Fast turnaround','2 revision rounds']},
+{icon:'🎨',name:'Poster Design',cat:'design',img:'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&q=80&auto=format&fit=crop',desc:'Eye-catching posters for events, promotions, and products.',price:'₹5,000+',features:['Custom creative concepts','Print-ready files','Multiple size formats','Source file included','Brand color integration','High-resolution output','Unlimited concepts','2 revision rounds']},
+{icon:'📢',name:'Banner Design',cat:'design',img:'https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=600&q=80&auto=format&fit=crop',desc:'Professional banners for websites, social media, and ads.',price:'₹5,000+',features:['Multi-platform designs','Website banner sizes','Social media sizes','Google Ads sizes','Print-ready versions','Animated options available','Brand guidelines followed','2 revision rounds']},
+{icon:'📱',name:'Social Media Creative Design',cat:'design',img:'https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=600&q=80&auto=format&fit=crop',desc:'Scroll-stopping social media designs for all platforms.',price:'₹8,000+',features:['Platform-specific designs','Instagram posts & stories','Facebook covers & posts','YouTube thumbnails','Brand template creation','Content calendar designs','Highlight covers','3 revision rounds']},
+{icon:'🎥',name:'Video Editing',cat:'media',img:'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=600&q=80&auto=format&fit=crop',desc:'Professional video editing for Reels, YouTube, ads, and brand content.',price:'₹6,000+',features:['Professional editing & cuts','Color grading & correction','Text & subtitle overlays','Music & sound effects','Transition effects','Brand intro/outro','Platform-optimized export','2 revision rounds']}
+];
+var portfolioData=[
+{name:'Luxury Restaurant Website',tag:'Website',cat:'web',img:'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&q=80&auto=format&fit=crop',desc:'Full menu, reservations, and stunning food gallery with dark premium theme.'},
+{name:'Modern Salon Website',tag:'Salon & Beauty',cat:'web',img:'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&q=80&auto=format&fit=crop',desc:'Elegant design with online booking, service catalog, and Instagram integration.'},
+{name:'AI Ad Campaign',tag:'AI Advertisement',cat:'ai',img:'https://images.unsplash.com/photo-1535223289827-42f1e9919769?w=600&q=80&auto=format&fit=crop',desc:'AI-generated ad creatives for a fashion brand — 340% CTR increase.'},
+{name:'Fashion E-commerce Store',tag:'E-commerce',cat:'web',img:'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&q=80&auto=format&fit=crop',desc:'Complete online store with cart, payments, filters, and order tracking.'},
+{name:'Fashion Week Poster',tag:'Poster Design',cat:'design',img:'https://images.unsplash.com/photo-1558171813-4c088753af8f?w=600&q=80&auto=format&fit=crop',desc:'Bold, cinematic poster design for a luxury fashion event promotion.'},
+{name:'Corporate Banner Set',tag:'Banner Design',cat:'design',img:'https://images.unsplash.com/photo-1553877522-43269d4ea984?w=600&q=80&auto=format&fit=crop',desc:'Complete banner set for a tech startup product launch across platforms.'},
+{name:'Creator Portfolio',tag:'Portfolio',cat:'web',img:'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&q=80&auto=format&fit=crop',desc:'Minimal, high-impact portfolio for a content creator with 500K+ followers.'},
+{name:'Coaching Platform',tag:'Coaching',cat:'web',img:'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&q=80&auto=format&fit=crop',desc:'Complete coaching website with courses, testimonials, and booking system.'}
+];
+var pricingData=[
+{icon:'🧑‍💻',name:'Portfolio Website',price:'₹5,000+',f:['Responsive','SEO Ready','Contact Form','1 Revision']},
+{icon:'🚀',name:'Landing Page',price:'₹6,000+',f:['High-Converting','Fast Loading','Lead Capture','Mobile First']},
+{icon:'💼',name:'Business Website',price:'₹8,000+',f:['5-10 Pages','SEO Optimized','Blog Section','2 Revisions']},
+{icon:'🏪',name:'Local Shop Website',price:'₹8,000+',f:['Product Showcase','Google Maps','WhatsApp','GMB Sync']},
+{icon:'🏫',name:'Coaching Website',price:'₹10,000+',f:['Course Listings','Booking System','Payments','Student Portal']},
+{icon:'🍽️',name:'Restaurant Website',price:'₹10,000+',f:['Digital Menu','Reservations','Food Gallery','Reviews']},
+{icon:'💄',name:'Salon Website',price:'₹10,000+',f:['Service Catalog','Online Booking','Gallery','Instagram Feed']},
+{icon:'📅',name:'Booking Website',price:'₹12,000+',f:['Calendar System','Notifications','Payments','Admin Panel']},
+{icon:'🏨',name:'Hotel Website',price:'₹15,000+',f:['Room Gallery','Booking Engine','Amenities','Packages']},
+{icon:'🏠',name:'Real Estate Website',price:'₹15,000+',f:['Property Listings','Search & Filters','Map View','Inquiry Forms']},
+{icon:'🛒',name:'E-commerce Website',price:'₹20,000+',f:['Product Catalog','Cart & Checkout','Payments','Order Tracking']},
+{icon:'🤖',name:'AI Tool Website',price:'₹25,000+',f:['SaaS Design','Feature Demos','Pricing Tables','API Docs']},
+{icon:'🎨',name:'Poster Design',price:'₹5,000+',f:['Custom Concept','Print Ready','Multiple Sizes','Source File']},
+{icon:'📢',name:'Banner Design',price:'₹5,000+',f:['Multi-Platform','Web & Social','Google Ads','Print Ready']},
+{icon:'🤖',name:'AI Advertisement',price:'₹6,000+',f:['AI Generated','Multiple Formats','A/B Variations','Brand Consistent']},
+{icon:'🎥',name:'Video Editing',price:'₹6,000+',f:['Professional Cuts','Color Grading','Subtitles','Transitions']},
+{icon:'📱',name:'Social Media Package',price:'₹8,000+',f:['Posts & Stories','Thumbnails','Templates','Brand Kit']},
+{icon:'🌐',name:'Full Website Package',price:'₹15,000+',f:['Custom Design','All Pages','SEO Setup','Support Included']}
+];
+var packagesData=[
+{name:'Starter Package',price:'₹15,000',note:'Ideal for freelancers, local shops & new brands',desc:'Perfect for individuals and small businesses taking their first step online.',btnClass:'pkg-btn-purple',features:['5-page responsive website','Mobile-optimized design','Basic SEO setup','3 poster/banner designs','Contact form & WhatsApp integration','1 revision round','Delivery in 5-7 days','WhatsApp support'],bonus:['Free favicon design','Basic social media kit']},
+{name:'Business Growth Package',price:'₹25,000',note:'Best for restaurants, salons, coaches & growing brands',desc:'For serious businesses ready to dominate their market.',featured:true,badge:'Most Popular',btnClass:'pkg-btn-gold',features:['10-page premium website','Custom UI/UX design','Advanced SEO optimization','5 AI-powered ad creatives','5 poster/banner designs','Social media setup kit','3 revision rounds','Delivery in 7-10 days','Priority WhatsApp support'],bonus:['Free logo refinement','Google My Business setup','Social media template pack','1 month free support']},
+{name:'Premium Brand Package',price:'₹50,000',note:'For established businesses, startups & premium brands',desc:'The ultimate digital transformation for brands that want to be unforgettable.',btnClass:'pkg-btn-purple',features:['Unlimited-page website','Bespoke design system','Full SEO & analytics setup','10 AI advertisement creatives','10 poster/banner designs','Complete social media kit','Video editing (3 videos)','E-commerce integration','Unlimited revisions','Delivery in 10-15 days','Dedicated priority support','30-day post-launch support'],bonus:['Free brand style guide','Custom email signature','Animated logo intro','3 months free support','Priority queue for future projects']}
+];
+var whyusData=[{icon:'✨',title:'Premium Design',desc:'Every pixel crafted to perfection.'},{icon:'⚡',title:'Fast Delivery',desc:'Delivered on time, every single time.'},{icon:'📱',title:'Mobile Friendly',desc:'Flawless on every device.'},{icon:'🎨',title:'Creative Support',desc:'A creative partner for your brand.'},{icon:'🖥️',title:'Modern UI/UX',desc:'Following global standards & trends.'},{icon:'📈',title:'Growth Focused',desc:'Built to help your business grow.'},{icon:'🤖',title:'AI Powered',desc:'Cutting-edge AI tools for results.'},{icon:'💰',title:'Affordable Luxury',desc:'Premium quality, honest pricing.'}];
+var testimonialsData=[
+{text:'Vaishnavi built an incredible website for my restaurant. The online menu and reservation system have brought in so many new customers. Truly premium work!',name:'Rajesh Sharma',role:'Restaurant Owner, Jhansi',img:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80&auto=format&fit=crop',stars:5},
+{text:'I needed a complete brand overhaul — website, social media creatives, and posters. CreativeX Vaishnavi handled everything perfectly. My salon\'s online booking went up by 5x!',name:'Priya Gupta',role:'Salon Owner, Mauranipur',img:'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80&auto=format&fit=crop',stars:5},
+{text:'As a life coach, I needed a website that reflected my brand\'s energy. Vaishnavi created a stunning coaching platform. The AI ads for my workshops were next level.',name:'Amit Verma',role:'Life Coach, Online',img:'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80&auto=format&fit=crop',stars:5},
+{text:'After CreativeX Vaishnavi built our e-commerce website, we started getting orders from all over India. The design is so clean and professional. Best investment ever.',name:'Neha Agarwal',role:'Boutique Owner, Lucknow',img:'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80&auto=format&fit=crop',stars:5},
+{text:'I run a small grocery store and never thought I needed a website. Now people find me on Google, and I get daily orders. She made it so easy and affordable.',name:'Suresh Patel',role:'Local Shop Owner, Mauranipur',img:'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80&auto=format&fit=crop',stars:5},
+{text:'The AI advertisements Vaishnavi created for my real estate firm were game-changing. 40+ genuine leads in the first week. She truly understands digital marketing.',name:'Vikram Singh',role:'Real Estate Agent, Jhansi',img:'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&q=80&auto=format&fit=crop',stars:5}
+];
+var faqData=[
+{q:'What services do you offer?',a:'We offer website design & development (business, e-commerce, portfolio, coaching, restaurant, salon, hotel, real estate, booking, blog, local shop, AI tool websites), AI advertisement creation, poster design, banner design, video editing, and social media creative design.'},
+{q:'How long does it take to build a website?',a:'Portfolio/Landing: 3-5 days. Business: 5-7 days. E-commerce/Complex: 7-15 days. We always discuss timelines upfront and stick to our deadlines.'},
+{q:'Do you provide hosting and domain?',a:'We guide you through the best options and can set everything up for you. Hosting and domain costs are separate.'},
+{q:'Can I make changes after delivery?',a:'Absolutely! Every package includes revision rounds. Minor tweaks are free. For larger changes, we offer affordable maintenance plans.'},
+{q:'What payment methods do you accept?',a:'UPI, Google Pay, PhonePe, Paytm, bank transfer. For larger projects: 50% advance, 50% on delivery.'},
+{q:'Do you offer maintenance after delivery?',a:'Yes! Premium Package includes 30 days post-launch support. Others get affordable monthly maintenance plans.'},
+{q:'What makes CreativeX Vaishnavi different?',a:'AI-powered tools for faster results, every project personally handled by Vaishnavi (no outsourcing), and genuine care for your growth.'},
+{q:'How do I get started?',a:'Click any "Order Now" or "Get Free Quote" button to open WhatsApp. Or call +91 7380789092 or email hello.creativexvaishnavi@gmail.com.'},
+{q:'Do you work with clients outside Jhansi?',a:'Absolutely! We work across India and internationally. Everything is handled digitally.'},
+{q:'What if I\'m not satisfied?',a:'Your satisfaction is our top priority. We include revision rounds in every package. In 150+ projects, we\'ve always made it work.'}
+];
+
+// ===== RENDER ALL SECTIONS =====
+function renderServices(){var g=document.getElementById('servicesGrid');servicesData.forEach(function(s,i){var c=document.createElement('div');c.className='service-card';c.setAttribute('data-category',s.cat);c.setAttribute('data-delay',String(i%4*80));c.onclick=function(){openServiceModal(i);};c.innerHTML='<img src="'+s.img+'" alt="'+s.name+'"><div class="service-card-ov"></div><div class="service-card-ct"><span class="service-card-icon">'+s.icon+'</span><h3 class="service-card-title">'+s.name+'</h3><p class="service-card-desc">'+s.desc.substring(0,75)+'...</p><span class="service-card-btn">View Details →</span></div>';g.appendChild(c);});}
+function renderPortfolio(){var g=document.getElementById('portfolioGrid');portfolioData.forEach(function(p,i){var c=document.createElement('div');c.className='portfolio-card';c.setAttribute('data-pcat',p.cat);c.setAttribute('data-delay',String(i%3*100));c.innerHTML='<img src="'+p.img+'" alt="'+p.name+'"><div class="portfolio-card-ov"><span class="portfolio-tag">'+p.tag+'</span><h3 class="portfolio-name">'+p.name+'</h3><p class="portfolio-desc">'+p.desc+'</p></div>';g.appendChild(c);});}
+function renderPricing(){var g=document.getElementById('pricingGrid');pricingData.forEach(function(p,i){var c=document.createElement('div');c.className='price-card';c.setAttribute('data-delay',String(i%4*60));var fl=p.f.map(function(f){return'<li>'+f+'</li>';}).join('');c.innerHTML='<div class="price-card-top"><div class="price-icon">'+p.icon+'</div><div class="price-info"><div class="price-name">'+p.name+'</div><div class="price-amount">'+p.price+'</div></div></div><ul class="price-features">'+fl+'</ul><button class="price-btn" onclick="event.stopPropagation();orderService(\''+p.name+'\')">Order</button>';g.appendChild(c);});}
+function renderPackages(){var g=document.getElementById('packagesGrid');packagesData.forEach(function(pkg,i){var c=document.createElement('div');c.className='package-card'+(pkg.featured?' featured':'');c.setAttribute('data-delay',String(i*150));var fl=pkg.features.map(function(f){return'<li>'+f+'</li>';}).join('');var bn=pkg.bonus?'<div class="package-bonus"><div class="package-bonus-label">Bonus Includes</div><ul class="package-bonus-list">'+pkg.bonus.map(function(b){return'<li>'+b+'</li>';}).join('')+'</ul></div>':'';var bd=pkg.badge?'<span class="package-badge">'+pkg.badge+'</span>':'';c.innerHTML=bd+'<h3 class="package-name">'+pkg.name+'</h3><p class="package-desc">'+pkg.desc+'</p><div class="package-price">'+pkg.price+' <span>/ starting</span></div><p class="package-note">'+pkg.note+'</p><ul class="package-features">'+fl+'</ul>'+bn+'<button class="package-btn '+pkg.btnClass+'" onclick="orderService(\''+pkg.name+' - '+pkg.price+'\')">Get Started</button>';g.appendChild(c);});}
+function renderWhyUs(){var g=document.getElementById('whyusGrid');whyusData.forEach(function(w,i){var c=document.createElement('div');c.className='whyus-card';c.setAttribute('data-delay',String(i*80));c.innerHTML='<span class="whyus-icon">'+w.icon+'</span><h3 class="whyus-title">'+w.title+'</h3><p class="whyus-desc">'+w.desc+'</p>';g.appendChild(c);});}
+function renderTestimonials(){var t=document.getElementById('testiTrack'),ct=document.getElementById('testiControls');testimonialsData.forEach(function(ti,i){var s=document.createElement('div');s.className='testi-slide';s.innerHTML='<div class="testi-card"><span class="testi-quote">"</span><div class="testi-stars">'+'★'.repeat(ti.stars)+'☆'.repeat(5-ti.stars)+'</div><p class="testi-text">'+ti.text+'</p><div class="testi-author"><div class="testi-avatar"><img src="'+ti.img+'" alt="'+ti.name+'"></div><div><div class="testi-name">'+ti.name+'</div><div class="testi-role">'+ti.role+'</div></div></div></div>';t.appendChild(s);var d=document.createElement('div');d.className='testi-dot'+(i===0?' active':'');d.onclick=function(){goToSlide(i);};ct.appendChild(d);});var al=document.createElement('button');al.className='testi-arrow';al.innerHTML='←';al.onclick=prevSlide;ct.insertBefore(al,ct.firstChild);var ar=document.createElement('button');ar.className='testi-arrow';ar.innerHTML='→';ar.onclick=nextSlide;ct.appendChild(ar);}
+function renderFAQ(){var l=document.getElementById('faqList');faqData.forEach(function(f,i){var it=document.createElement('div');it.className='faq-item';it.setAttribute('data-delay',String(i*80));it.innerHTML='<div class="faq-q">'+f.q+'<span class="faq-arrow">▼</span></div><div class="faq-a"><div class="faq-a-inner">'+f.a+'</div></div>';it.querySelector('.faq-q').addEventListener('click',function(){var act=it.classList.contains('active');document.querySelectorAll('.faq-item').forEach(function(fi){fi.classList.remove('active');});if(!act)it.classList.add('active');});l.appendChild(it);});}
+renderServices();renderPortfolio();renderPricing();renderPackages();renderWhyUs();renderTestimonials();renderFAQ();
+
+// ===== CAROUSEL =====
+var curSlide=0,totSlide=testimonialsData.length,autoInt;
+function goToSlide(n){curSlide=n;document.getElementById('testiTrack').style.transform='translateX(-'+n*100+'%)';document.querySelectorAll('.testi-dot').forEach(function(d,i){d.classList.toggle('active',i===n);});resetAuto();}
+function nextSlide(){goToSlide((curSlide+1)%totSlide);}
+function prevSlide(){goToSlide((curSlide-1+totSlide)%totSlide);}
+function resetAuto(){clearInterval(autoInt);autoInt=setInterval(nextSlide,5000);}
+resetAuto();
+
+// ===== LOADER =====
+(function(){var c=document.getElementById('loaderCanvas'),ctx=c.getContext('2d'),pts=[];function rs(){c.width=innerWidth;c.height=innerHeight;}rs();addEventListener('resize',rs);for(var i=0;i<50;i++)pts.push({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.5+.5,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,o:Math.random()*.4+.1});function dr(){if(document.getElementById('loader').classList.contains('hidden'))return;ctx.clearRect(0,0,c.width,c.height);pts.forEach(function(p){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>c.width)p.vx*=-1;if(p.y<0||p.y>c.height)p.vy*=-1;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(139,92,246,'+p.o+')';ctx.fill();});for(var i=0;i<pts.length;i++)for(var j=i+1;j<pts.length;j++){var dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<100){ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.strokeStyle='rgba(139,92,246,'+(0.08*(1-d/100))+')';ctx.lineWidth=.5;ctx.stroke();}}requestAnimationFrame(dr);}dr();})();
+addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('hidden');document.body.style.overflow='';setTimeout(function(){document.querySelectorAll('.hero-float').forEach(function(el){el.classList.add('visible');});},400);},3400);});
+document.body.style.overflow='hidden';
+
+// ===== SCROLL PROGRESS =====
+addEventListener('scroll',function(){var st=document.documentElement.scrollTop||document.body.scrollTop;var sh=document.documentElement.scrollHeight-document.documentElement.clientHeight;document.getElementById('scrollProgress').style.width=(st/sh*100)+'%';var si=document.getElementById('scrollIndicator');if(si&&st>100)si.classList.add('hidden');});
+
+// ===== MOUSE GLOW =====
+var glow=document.getElementById('mouseGlow');
+document.addEventListener('mousemove',function(e){glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';});
+
+// ===== NAVBAR =====
+addEventListener('scroll',function(){document.getElementById('navbar').classList.toggle('scrolled',scrollY>80);});
+
+// ===== HAMBURGER =====
+var ham=document.getElementById('hamburger'),mm=document.getElementById('mobileMenu');
+ham.addEventListener('click',function(){ham.classList.toggle('active');mm.classList.toggle('active');document.body.style.overflow=mm.classList.contains('active')?'hidden':'';});
+function closeMobile(){ham.classList.remove('active');mm.classList.remove('active');document.body.style.overflow='';}
+
+// ===== HERO CANVAS =====
+(function(){var c=document.getElementById('heroCanvas'),ctx=c.getContext('2d'),ps=[],mx=0,my=0,w,h;function rs(){w=c.width=c.parentElement.offsetWidth;h=c.height=c.parentElement.offsetHeight;}rs();addEventListener('resize',rs);document.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;});for(var i=0;i<70;i++)ps.push({x:Math.random()*2000,y:Math.random()*1200,s:Math.random()*2+.5,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,o:Math.random()*.4+.1,c:Math.random()>.5?'139,92,246':'212,175,55'});function an(){ctx.clearRect(0,0,w,h);var dx=(mx-w/2)*.0004,dy=(my-h/2)*.0004;ps.forEach(function(p){p.x+=p.vx+dx;p.y+=p.vy+dy;if(p.x<0)p.x=w;if(p.x>w)p.x=0;if(p.y<0)p.y=h;if(p.y>h)p.y=0;ctx.beginPath();ctx.arc(p.x,p.y,p.s,0,Math.PI*2);ctx.fillStyle='rgba('+p.c+','+p.o+')';ctx.fill();});for(var i=0;i<ps.length;i++)for(var j=i+1;j<ps.length;j++){var ddx=ps[i].x-ps[j].x,ddy=ps[i].y-ps[j].y,d=Math.sqrt(ddx*ddx+ddy*ddy);if(d<110){ctx.beginPath();ctx.moveTo(ps[i].x,ps[i].y);ctx.lineTo(ps[j].x,ps[j].y);ctx.strokeStyle='rgba(139,92,246,'+(0.05*(1-d/110))+')';ctx.lineWidth=.5;ctx.stroke();}}requestAnimationFrame(an);}an();})();
+
+// ===== MASTER SCROLL ANIMATION ENGINE =====
+var animClasses=['scroll-fade-up','scroll-fade-down','scroll-fade-left','scroll-fade-right','scroll-zoom-in','scroll-rotate-in','scroll-flip-up','scroll-blur-in','img-reveal','line-draw'];
+
+var mainObserver=new IntersectionObserver(function(entries){
+entries.forEach(function(entry){
+if(!entry.isIntersecting)return;
+var el=entry.target;
+var delay=parseInt(el.getAttribute('data-delay'))||0;
+setTimeout(function(){
+el.classList.add('visible');
+// If this is the timeline container, trigger the line draw
+if(el.id==='timeline'){el.classList.add('line-visible');}
+// If this is a timeline item, also trigger the parent timeline line
+if(el.classList.contains('timeline-item')){
+var tl=document.getElementById('timeline');
+if(tl&&!tl.classList.contains('line-visible')){tl.classList.add('line-visible');}
+}
+},delay);
+mainObserver.unobserve(el);
+});
+},{threshold:.1,rootMargin:'0px 0px -50px 0px'});
+
+function observeAll(){
+animClasses.forEach(function(cls){document.querySelectorAll('.'+cls).forEach(function(el){mainObserver.observe(el);});});
+// Dynamic elements
+document.querySelectorAll('.service-card,.portfolio-card,.price-card,.package-card,.whyus-card,.faq-item,.contact-item,.contact-hours,.contact-form,.form-group,.form-submit,.trust-badge,.scroll-orb,.timeline-item').forEach(function(el){mainObserver.observe(el);});
+// Also observe the timeline itself
+var tl=document.getElementById('timeline');
+if(tl)mainObserver.observe(tl);
+}
+observeAll();
+setTimeout(observeAll,200);
+
+// ===== TRUST BADGE COUNTERS =====
+var counterObs=new IntersectionObserver(function(entries){
+entries.forEach(function(entry){
+if(!entry.isIntersecting)return;
+var el=entry.target;var delay=parseInt(el.getAttribute('data-delay'))||0;
+setTimeout(function(){
+el.classList.add('visible');
+var num=el.querySelector('.trust-badge-num');
+if(num&&num.getAttribute('data-count')){var target=parseInt(num.getAttribute('data-count')),cur=0,inc=target/50;var timer=setInterval(function(){cur+=inc;if(cur>=target){cur=target;clearInterval(timer);}num.textContent=Math.floor(cur)+'+';},30);}
+},delay);
+counterObs.unobserve(el);
+});
+},{threshold:.3});
+document.querySelectorAll('.trust-badge').forEach(function(el){counterObs.observe(el);});
+
+// ===== PARALLAX =====
+addEventListener('scroll',function(){
+var s=scrollY;
+var hi=document.querySelector('.hero-bg img');if(hi)hi.style.transform='scale(1.1) translateY('+s*.12+'px)';
+var ha=document.querySelector('.hero-aurora');if(ha)ha.style.transform='translateY('+s*.08+'px)';
+document.querySelectorAll('.scroll-orb').forEach(function(orb,i){var rect=orb.parentElement.getBoundingClientRect();var centerY=rect.top+rect.height/2;var offset=(centerY-innerHeight/2)*.03*(i%2===0?1:-1);orb.style.transform='translate('+offset+'px,'+offset*0.5+'px)';});
+});
+
+// ===== SERVICE FILTER =====
+document.querySelectorAll('.services-filter .filter-btn').forEach(function(btn){
+btn.addEventListener('click',function(){
+document.querySelectorAll('.services-filter .filter-btn').forEach(function(b){b.classList.remove('active');});
+btn.classList.add('active');var f=btn.getAttribute('data-filter');
+document.querySelectorAll('.service-card').forEach(function(c,i){
+if(f==='all'||c.getAttribute('data-category')===f){c.style.display='';c.classList.remove('visible');setTimeout(function(){c.classList.add('visible');},i*60);}
+else{c.classList.remove('visible');setTimeout(function(){c.style.display='none';},500);}
+});
+});
+});
+
+// ===== PORTFOLIO FILTER =====
+document.querySelectorAll('.portfolio-filter .filter-btn').forEach(function(btn){
+btn.addEventListener('click',function(){
+document.querySelectorAll('.portfolio-filter .filter-btn').forEach(function(b){b.classList.remove('active');});
+btn.classList.add('active');var f=btn.getAttribute('data-pfilter');
+document.querySelectorAll('.portfolio-card').forEach(function(c,i){
+if(f==='all'||c.getAttribute('data-pcat')===f){c.style.display='';c.classList.remove('visible');setTimeout(function(){c.classList.add('visible');},i*80);}
+else{c.classList.remove('visible');setTimeout(function(){c.style.display='none';},500);}
+});
+});
+});
+
+// ===== ACTIVE NAV =====
+var secs=document.querySelectorAll('section[id]');
+addEventListener('scroll',function(){var sp=scrollY+200;secs.forEach(function(sec){var t=sec.offsetTop,h=sec.offsetHeight,id=sec.getAttribute('id');var lk=document.querySelector('.nav-links a[href="#'+id+'"]');if(lk)lk.classList.toggle('active',sp>=t&&sp<t+h);});});
+
+// ===== MODAL =====
+function openServiceModal(i){var s=servicesData[i];document.getElementById('modalImg').src=s.img;document.getElementById('modalIcon').textContent=s.icon;document.getElementById('modalTitle').textContent=s.name;document.getElementById('modalDesc').textContent=s.desc;document.getElementById('modalPrice').textContent='Starting at '+s.price;var fl=document.getElementById('modalFeatures');fl.innerHTML='';s.features.forEach(function(f){var li=document.createElement('li');li.textContent=f;fl.appendChild(li);});document.getElementById('modalOrderBtn').onclick=function(){orderService(s.name);};document.getElementById('serviceModal').classList.add('active');document.body.style.overflow='hidden';}
+function closeModal(){document.getElementById('serviceModal').classList.remove('active');document.body.style.overflow='';}
+document.getElementById('serviceModal').addEventListener('click',function(e){if(e.target===this)closeModal();});
+
+// ===== WHATSAPP =====
+function orderService(n){window.open('https://wa.me/917380789092?text='+encodeURIComponent('Hello CreativeX Vaishnavi 👋\nI want to order:\n'+n+'\nPlease share pricing, details and delivery time.'),'_blank');}
+
+// ===== CONTACT FORM =====
+function handleFormSubmit(e){e.preventDefault();var inp=e.target.querySelectorAll('input,textarea');window.open('https://wa.me/917380789092?text='+encodeURIComponent('Hello CreativeX Vaishnavi 👋\n\nName: '+inp[0].value+'\nEmail: '+inp[1].value+'\nPhone: '+inp[2].value+'\nService: '+inp[3].value+'\nMessage: '+inp[4].value),'_blank');showToast('Message sent via WhatsApp! 🎉');e.target.reset();}
+
+// ===== TOAST =====
+function showToast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},3000);}
+
+// ===== BACK TO TOP =====
+addEventListener('scroll',function(){document.getElementById('backToTop').classList.toggle('visible',scrollY>600);});
+
+// ===== MAGNETIC BUTTONS =====
+document.querySelectorAll('.btn-primary,.btn-gold,.nav-cta,.package-btn,.price-btn').forEach(function(btn){
+btn.addEventListener('mousemove',function(e){var r=btn.getBoundingClientRect();btn.style.transform='translate('+((e.clientX-r.left-r.width/2)*.12)+'px,'+((e.clientY-r.top-r.height/2)*.12-2)+'px)';});
+btn.addEventListener('mouseleave',function(){btn.style.transform='';});
+});
+
+// ===== KEYBOARD =====
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeModal();closeMobile();}});
+</script>
+</body>
+</html>
